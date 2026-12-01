@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pra Bruna ❤️</title>
+<style>
+  :root { --red:#b91535; --deep:#760d25; --pink:#ffdce4; --cream:#fff7f5; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; overflow-x:hidden; color:#6d1025;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(circle at 50% 10%, #ffb3bd 0, #e94b5f 42%, #8f1028 100%);
+  }
+  .falling { position:fixed; inset:0; overflow:hidden; pointer-events:none; z-index:0; }
+  .fall {
+    position:absolute; top:-12vh; opacity:.78; animation:fall linear infinite;
+    filter:drop-shadow(0 3px 3px #8a173522); user-select:none;
+  }
+  @keyframes fall {
+    0% { transform:translate3d(0,-10vh,0) rotate(0deg); }
+    100% { transform:translate3d(var(--drift),115vh,0) rotate(360deg); }
+  }
+  .wrap { position:relative; z-index:1; width:min(760px,92%); margin:0 auto; padding:42px 0 55px; }
+  .card {
+    text-align:center; background:rgba(255,250,249,.88); border:1px solid #fff;
+    border-radius:28px; padding:clamp(24px,5vw,48px); margin:18px 0;
+    box-shadow:0 16px 45px #8e17301c; backdrop-filter:blur(8px);
+  }
+  .eyebrow { color:#c04b65; letter-spacing:3px; text-transform:uppercase; font: bold 11px Arial,sans-serif; }
+  h1 { color:var(--red); font-size:clamp(36px,8vw,62px); margin:12px 0 10px; }
+  .intro { font-size:clamp(17px,3.8vw,21px); line-height:1.65; max-width:540px; margin:0 auto 25px; }
+  .photo {
+    display:block; width:min(100%,360px); aspect-ratio:4/3; object-fit:cover;
+    margin:0 auto 25px; border-radius:22px; border:5px solid white;
+    box-shadow:0 8px 25px #8e173025; background:#ffe4e9;
+  }
+  .photo.bottom { margin:28px auto 0; }
+  .placeholder {
+    display:flex; align-items:center; justify-content:center; color:#bd6478;
+    font:14px Arial,sans-serif; border:2px dashed #e8a2b0;
+  }
+  button {
+    border:0; border-radius:999px; padding:15px 34px; color:white; cursor:pointer;
+    background:linear-gradient(135deg,#d92c50,#a80e30); font:bold 16px Arial,sans-serif;
+    box-shadow:0 8px 18px #b9153540; transition:transform .2s, box-shadow .2s;
+  }
+  button:hover { transform:translateY(-3px) scale(1.03); box-shadow:0 12px 24px #b9153550; }
+  button:active { transform:scale(.97); }
+
+  #message { display:none; opacity:0; transform:translateY(18px); }
+  #message.show { display:block; animation:reveal .85s cubic-bezier(.2,.8,.2,1) forwards; }
+  @keyframes reveal { to { opacity:1; transform:translateY(0); } }
+
+  .letter { font-size:clamp(17px,3.7vw,20px); line-height:1.9; text-align:left; }
+  .letter p { margin:0 0 17px; }
+  .signature { text-align:right; color:#b91535; font-size:22px; font-style:italic; margin-top:25px; }
+  .tiny { color:#bd7180; font:12px Arial,sans-serif; margin-top:25px; }
+
+  /* NOVA BRINCADEIRINHA */
+  .repeat-box {
+    margin:32px auto 8px;
+    padding:25px 20px;
+    max-width:520px;
+    border-radius:24px;
+    background:linear-gradient(145deg,#fff0f2,#ffe1e7);
+    border:1px solid #f4c5ce;
+    box-shadow:0 8px 22px #b9153512;
+  }
+  .repeat-title {
+    margin:0 0 10px;
+    color:#b91535;
+    font-size:clamp(21px,5vw,27px);
+    font-style:italic;
+  }
+  .repeat-hint {
+    margin:0 0 18px;
+    color:#9a4054;
+    font:14px Arial,sans-serif;
+  }
+  .repeat-hint strong {
+    color:#b91535;
+  }
+  .repeat-controls {
+    display:flex;
+    gap:10px;
+    justify-content:center;
+    flex-wrap:wrap;
+  }
+  .repeat-controls input {
+    min-width:0;
+    flex:1 1 190px;
+    border:1px solid #e8a2b0;
+    border-radius:999px;
+    padding:14px 18px;
+    outline:none;
+    color:#6d1025;
+    background:white;
+    font:15px Arial,sans-serif;
+    transition:box-shadow .2s,border .2s;
+  }
+  .repeat-controls input:focus {
+    border-color:#b91535;
+    box-shadow:0 0 0 3px #b9153518;
+  }
+  .repeat-controls button {
+    padding:14px 22px;
+    font-size:14px;
+  }
+  .repeat-feedback {
+    min-height:22px;
+    margin:16px 0 0;
+    color:#b91535;
+    font:bold 14px Arial,sans-serif;
+    line-height:1.5;
+  }
+  .repeat-box.success {
+    animation:successPulse .7s ease;
+  }
+  @keyframes successPulse {
+    0% { transform:scale(1); }
+    50% { transform:scale(1.035); }
+    100% { transform:scale(1); }
+  }
+
+  .burst {
+    position:fixed; z-index:5; pointer-events:none; left:var(--x); top:var(--y);
+    font-size:var(--size); animation:pop 1.15s ease-out forwards;
+  }
+  @keyframes pop {
+    0% { opacity:1; transform:translate(-50%,-50%) scale(.3) rotate(0); }
+    65% { opacity:1; }
+    100% { opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.25) rotate(var(--rot)); }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="falling" id="falling"></div>
+
+<main class="wrap">
+
+  <section class="card">
+    <div class="eyebrow">um cafuné virtual pra vose</div>
+    <h1>Bruna ❤️</h1>
+
+    <!-- IMAGEM DE CIMA -->
+    <img class="photo" src="https://i.ibb.co/q3dVph2M/c2534461-078d-4794-8b81-f820ac91826e.jpg" alt="Uma foto especial da Bruna"
+         onerror="this.outerHTML='<div class=&quot;photo placeholder&quot;>♡ espaço para a primeira foto ♡</div>'">
+
+    <p class="intro">eu escrevi isso só pra te lembrar de uma coisa<br><strong>o quanto você é maravilhosa.</strong></p>
+
+    <button id="revealBtn">tá bom ❤️</button>
+    <p class="tiny">psiu… tem uma surpresa depois do botão</p>
+  </section>
+
+  <section class="card" id="message" aria-live="polite">
+
+    <div class="eyebrow">lê com carinho</div>
+    <h1>você é uma princesa.</h1>
+
+    <div class="letter">
+      <p>só qria te falar q você é linda de um jeito especial, eu fiz isso aqui pra caso algum dia vc ache q nao é bonita.</p>
+
+      <p>o seu sorriso é uma obra de arte da natureza, sério é uma coisa inexplicavel de linda, eu nao sei de alguem ja falou mal dele pra você
+mas eu só quero que você saiba que você linda.</p>
+
+      <p>quero que sempre q vc olhe pra isso aqui tudo, você se lembre do quanto vc é maravilhosa, e se algum dia alguem falar que nao, manda se fuder
+tenha sempre em mente, q vc é uma mulher linda, e eu nao to falando isso só pq eu sou seu amigo, des do primeiro momento q eu vi uma foto sua eu pensei
+"caralho que mulher linda" po, seu olhar é lindo, seu sorriso é encantador de verdade, sua franjinha combina muito com vc</p>
+
+      <p>eu poderia ficar aqui o dia inteiro falando do quanto vc é bonita de aparencia, mas além disso tudo, você tem um coração bonito, eu ainda nao te conheço totalmente
+mas oq voce mostrou pra mim foi ser uma garota doce, engraçada, tranquila, você merece carinho, você merece ser elogiada todos os dias, nao aceita menos doq isso ta bom</p>
+    </div>
+
+    <div class="signature">com carinho pra bruninha ♡</div>
+
+    <!-- NOVA PARTE: ELA PRECISA ESCREVER EU SOU LINDA -->
+    <div class="repeat-box" id="repeatBox">
+
+      <p class="repeat-title">agora repete aqui comigo </p>
+
+      <p class="repeat-hint">
+        escreve:
+        <strong>eu sou linda</strong>
+      </p>
+
+      <div class="repeat-controls">
+        <input
+          id="repeatInput"
+          type="text"
+          placeholder="eu sou linda..."
+          autocomplete="off"
+          aria-label="Escreva eu sou linda"
+        >
+
+        <button id="repeatBtn" type="button">
+          prontinho ❤️
+        </button>
+      </div>
+
+      <p id="repeatFeedback" class="repeat-feedback" aria-live="polite"></p>
+
+    </div>
+
+    <!-- IMAGEM DO FINAL -->
+    <img class="photo bottom" src="https://i.ibb.co/847SKPG5/6dfd955f-9b89-4269-8875-6b3991d2bfa2.jpg" alt="Mais uma foto especial"
+         onerror="this.outerHTML='<div class=&quot;photo placeholder&quot;>♡ espaço para a foto final ♡</div>'">
+
+  </section>
+</main>
+
+<script>
+  const falling = document.getElementById('falling');
+  const symbols = ['❤️','💕','💗','♡','🧸'];
+
+  for (let i=0; i<25; i++) {
+    const el = document.createElement('span');
+    el.className = 'fall';
+    el.textContent = symbols[Math.floor(Math.random()*symbols.length)];
+    el.style.left = Math.random()*100 + 'vw';
+    el.style.fontSize = (15 + Math.random()*19) + 'px';
+    el.style.animationDuration = (10 + Math.random()*13) + 's';
+    el.style.animationDelay = (-Math.random()*22) + 's';
+    el.style.setProperty('--drift', (Math.random()*150-75) + 'px');
+    falling.appendChild(el);
+  }
+
+  const btn = document.getElementById('revealBtn');
+  const message = document.getElementById('message');
+  let opened = false;
+
+  // EXPLOSÃO DE CORAÇÕES
+  function burst(target = btn) {
+    const rect = target.getBoundingClientRect();
+    const x = rect.left + rect.width/2;
+    const y = rect.top + rect.height/2;
+
+    for (let i=0; i<34; i++) {
+      const p = document.createElement('span');
+      p.className = 'burst';
+      p.textContent = ['❤️','💗','💕','🧸','✨'][Math.floor(Math.random()*5)];
+
+      p.style.setProperty('--x', x+'px');
+      p.style.setProperty('--y', y+'px');
+      p.style.setProperty('--dx', (Math.random()*440-220)+'px');
+      p.style.setProperty('--dy', (Math.random()*-360-35)+'px');
+      p.style.setProperty('--rot', (Math.random()*100-50)+'deg');
+      p.style.setProperty('--size', (17+Math.random()*20)+'px');
+
+      document.body.appendChild(p);
+      setTimeout(()=>p.remove(),1200);
+    }
+  }
+
+  // PRIMEIRO BOTÃO
+  btn.addEventListener('click', () => {
+    if (opened) return;
+
+    opened = true;
+    burst();
+
+    btn.textContent = '♡';
+    btn.disabled = true;
+
+    message.classList.add('show');
+
+    setTimeout(()=>{
+      message.scrollIntoView({
+        behavior:'smooth',
+        block:'start'
+      });
+    },250);
+  });
+
+  // BRINCADEIRA: EU SOU LINDA
+  const repeatInput = document.getElementById('repeatInput');
+  const repeatBtn = document.getElementById('repeatBtn');
+  const repeatFeedback = document.getElementById('repeatFeedback');
+  const repeatBox = document.getElementById('repeatBox');
+
+  function checkRepeat() {
+
+    const answer = repeatInput.value
+      .trim()
+      .toLocaleLowerCase('pt-BR')
+      .replace(/[.!]+$/g, '');
+
+    if (answer === 'eu sou linda') {
+
+      // ACERTOU!!
+      repeatFeedback.textContent =
+ 	repeatFeedback.textContent =
+  `ISSO, você é linda bruninha, nao ache q seu valor vem só do seu corpo, é inegavel q vc tem um corpão da porra, mas de verdade, isso é uma das coisas menos bonitas em você, tem muita coisa em você q é simplesmente encantadora`;
+
+      repeatBtn.textContent = '❤️';
+
+      repeatInput.disabled = true;
+      repeatBtn.disabled = true;
+
+      repeatBox.classList.add('success');
+
+      // EXPLOSÃO DE CORAÇÕES NO BOTÃO NOVO
+      burst(repeatBtn);
+
+    } else {
+
+      // RESPOSTA ERRADA
+      repeatFeedback.textContent =
+        'NAO, escreve direito';
+
+      repeatInput.focus();
+
+    }
+  }
+
+  repeatBtn.addEventListener('click', checkRepeat);
+
+  // TAMBÉM FUNCIONA APERTANDO ENTER
+  repeatInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      checkRepeat();
+    }
+  });
+
+</script>
+
+</body>
+</html>
